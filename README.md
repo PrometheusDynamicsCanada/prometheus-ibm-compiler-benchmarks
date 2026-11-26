@@ -1,21 +1,23 @@
-# Same-Window 3-Compiler Tournaments on IBM Heron (`3Q` to `13Q`)
+# Same-Window Compiler Comparisons Across 15 Algorithm Families
 
 *Portfolio Hub: [Prometheus Quantum Overview](https://github.com/PrometheusDynamicsCanada/prometheus-quantum-overview) · [Detailed Technical Report](DETAILED_TECHNICAL_REPORT.md) · [Public Disclosure](PUBLIC_DISCLOSURE.md)*
 
-## Introduction
+Because cloud quantum calibrations shift during the day, comparing compilers hours apart can confuse hardware drift with software quality. We ran Qiskit SABRE O3, Quantinuum TKET, and Prometheus inside the exact same batch windows across IBM Fez, Marrakesh, and Kingston from 3 to 13 qubits and across 15 algorithm families.
 
-- **The question:** When Qiskit SABRE O3, Quantinuum TKET, and Prometheus run inside the exact same batch window (removing hourly calibration drift), which circuit types favor Prometheus and which favor stock baselines?
-- **The test:** Across `10` batch IBM Heron jobs (`dbc9olfi0auc73dug6ig`..`dbgjtecdgr2s73crlre0`, `441` physical circuits, `755,712` shots on `ibm_fez`, `ibm_marrakesh`, and `ibm_kingston`), we executed `99` three-way same-window tournaments across odd and even widths (`3Q-13Q`) and `15` algorithm families (`9Q`), plus a pre-committed `144`-execution validation suite (`6Q-12Q`).
-- **The finding:** Prometheus beat SABRE O3 in **`65/99` (`65.7%`)** and TKET in **`89/99` (`89.9%`)** tournaments, and won **`16/18` (`88.9%`)** configurations in the pre-committed suite (`6/6` at `12` qubits).
-- **The significance:** Explains why Prometheus evaluates candidates alongside SABRE and TKET rather than replacing them: non-local algorithms gain from Prometheus, while trivial shallow cascades stay at parity or favor baselines.
-- **The boundary:** SABRE O3 won `32/99` and TKET `5/99` individual runs, led by shallow `GHZ` (`0.7256` vs. `0.7114`), `W-State` (`0.6096` vs. `0.6052`), and bounded-`ZZ` QAOA (`0.8634` vs. `0.8259`).
-- **The evidence:** Opening width-sweep chart and summary table below, with algorithm-family breakdowns and offline verifiers underneath.
+Across 99 same-window three-compiler comparisons, Prometheus outperformed SABRE O3 in 65 of 99 tests (65.7%) and TKET in 89 of 99 tests (89.9%), and won 16 of 18 configurations (88.9%, including 6 of 6 at 12 qubits) in a separate pre-committed validation suite.
+
+The family breakdown shows clear workload boundaries: Prometheus delivered its strongest gains on non-local circuits, while SABRE O3 won 32 of 99 and TKET won 5 of 99 individual runs - led by shallow GHZ cascades (0.7256 vs. 0.7114), W-state preparation, and local ZZ QAOA - explaining why Prometheus evaluates baseline candidates alongside its own routes rather than replacing them blindly.
+
+This repository contains the ledgers, scoring audits, and offline verification tools from 10 batch IBM Quantum jobs (441 circuits, 755,712 measurement shots).
 
 ![Odd vs. Even Qubit Width Sweep Across Three IBM Processors](assets/fig1_odd_even_scale_sweep.png)
-*Opening summary: Same-window output-distribution agreement across odd and even widths (`3Q-13Q`) on `ibm_fez`, `ibm_marrakesh`, and `ibm_kingston` (`54` tournaments).*
+*Summary figure: Same-window average output agreement across odd and even circuit widths (3 to 13 qubits) on IBM Fez, Marrakesh, and Kingston.*
+
+**[Read the detailed results](#detailed-results) · [Verify the data](#verify-the-data) · [Request an evaluation](https://prometheusdynamics.ca/connect/) · [Book a demonstration](mailto:william@prometheusdynamics.ca?subject=Prometheus%20Evaluation)**
 
 ---
 
+<a id="detailed-results"></a>
 ## Executive Summary (`10` IBM Batch Jobs, `441` Circuits, `755,712` Shots)
 
 | Benchmark Suite | Jobs (`Circuits / Shots`) | Wins vs. SABRE `(↑)` | Wins vs. TKET `(↑)` | Mean Agreement $F_B$ (`S / T / Prom`) `(↑)` | Mean `2Q` `CZ` (`S / T / Prom`) `(↓)` | Mean Depth (`S / T / Prom`) `(↓)` |
@@ -29,11 +31,12 @@
 
 ---
 
+<a id="verify-the-data"></a>
 ## Inspect the Evidence & Reproduce Supported Checks Offline
 
 - **Commands:** `python scripts/verify_ledger.py` & `python validation_suite_144_executions/check_scoring.py`
 - **Dependencies & measured runtime:** Python 3 standard library / `numpy` (`0` cloud credentials, **`~0.04 s`** measured runtime).
-- **Start a pilot:** [william@prometheusdynamics.ca](mailto:william@prometheusdynamics.ca) | [prometheusdynamics.ca](https://prometheusdynamics.ca)
+- **Request an evaluation or book a demonstration:** [prometheusdynamics.ca/connect](https://prometheusdynamics.ca/connect/) | [william@prometheusdynamics.ca](mailto:william@prometheusdynamics.ca?subject=Prometheus%20Evaluation)
 
 ---
 
